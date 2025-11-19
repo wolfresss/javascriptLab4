@@ -1,0 +1,42 @@
+html
+  head
+    meta(charset="UTF-8")
+    title Strona glowna
+  body
+    h1 Strona glowna
+    p#jsonStatus Tutaj beda dane JSON
+    script.
+      function fetchStatus() {
+        fetch('/status')
+          .then(response => response.json())
+          .then(data => {
+            document.getElementById('jsonStatus').innerText =
+              `Czas: ${data.time}, wiadomosc: ${data.message}`;
+          })
+          .catch(err => console.error(err));
+      }
+      setInterval(fetchStatus, 1000); // co 1 sekundê
+      fetchStatus(); // wywo³anie od razu przy starcie
+    if formMessage
+      p #{formMessage}
+    p
+      a(href="/nowa") Przejdz do /nowa
+    p
+      a(href="/stara") Przejdz do /stara
+    p
+      a(href="/nowy") Przejdz do /nowy
+    p
+      a(href="/witaj?imie=Jan&nazwisko=Kowalski") Przejdz do /witaj
+
+      p#weatherStatus Pogoda siê laduje...
+script.
+  p#weather Pogoda siê ³aduje...
+script.
+  async function loadWeather() {
+    const resp = await fetch('/pogoda');
+    const d = await resp.json();
+    document.getElementById('weather').innerText =
+      `Temp: ${d.temperatura}°C, Wiatr: ${d.wiatr} m/s (czas: ${d.czas})`;
+  }
+  loadWeather();
+
